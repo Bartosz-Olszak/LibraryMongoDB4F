@@ -1,0 +1,31 @@
+<%- include("../partials/header") %>
+
+<main>
+    <form action="/" method="get">
+        <input type="text" name="search" placeholder="Szukaj po tytule" value="<%= search || '' %>">
+        <select name="status">
+            <option value="">Wszystkie</option>
+            <option value="available" <%= status === "available" ? "selected" : "" %>>Dostępna</option>
+            <option value="borrowed" <%= status === "borrowed" ? "selected" : "" %>>Wypożyczona</option>
+        </select>
+        <button type="submit">Filtruj</button>
+    </form>
+
+    <ul>
+        <% books.forEach(book => { %>
+            <li>
+                <b><%= book.title %></b>
+                <br><i><%= book.status %></i>
+                <a href="/books/<%= book._id %>">Podgląd</a>
+                <a href="/books/<%= book._id %>/edit">Edytuj</a>
+
+                <form action="/books/<%= book._id %>/delete" method="post" style="display:inline;">
+                    <button type="submit">Usuń</button>
+                </form>
+            </li>
+        <% }) %>
+    </ul>
+</main>
+
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,18 @@
+<%- include("../partials/header") %>
+
+<h2>Edytuj książkę</h2>
+<form action="/books/<%= book._id %>/edit" method="post">
+    <input type="text" name="title" placeholder="Tytuł" value="<%= book.title %>" required>
+    <input type="text" name="author" placeholder="Autor" value="<%= book.author %>" required>
+    <input type="number" name="year" placeholder="Rok" value="<%= book.year %>"><br>
+    <textarea name="opis" required><%= book.opis %></textarea><br>
+    <select name="status">
+        <option value="available" <%= book.status === "available" ? "selected" : "" %>>Dostępna</option>
+        <option value="borrowed" <%= book.status === "borrowed" ? "selected" : "" %>>Wypożyczona</option>
+    </select>
+
+    <button type="submit">Zapisz zmiany</button>
+</form>
+
+
+<%- include("../partials/footer") %>
